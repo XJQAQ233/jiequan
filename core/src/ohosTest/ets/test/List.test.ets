@@ -1,6 +1,7 @@
 import sessionStateMachineTest from './session/SessionStateMachineTest';
 import sessionQueueTest from './session/SessionQueueTest';
 import sessionManagerTest from './session/SessionManagerTest';
+import repositoryImplTest from './session/RepositoryImplTest';
 import eventDeduplicatorTest from './event/EventDeduplicatorTest';
 import eventQueueTest from './event/EventQueueTest';
 import eventRulesTest from './event/EventRulesTest';
@@ -14,6 +15,7 @@ export default function testsuite() {
   sessionStateMachineTest();
   sessionQueueTest();
   sessionManagerTest();
+  repositoryImplTest();
   eventDeduplicatorTest();
   eventQueueTest();
   eventRulesTest();
