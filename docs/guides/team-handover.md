@@ -225,7 +225,42 @@ interface IAuditService { append(entry: AuditEntry): Promise<void>; }
 
 ---
 
-## 七、共同的时间与验收提醒
+## 七、完成后要回传给第二部分（谢锦清）的东西
+
+你们完成各自部分后，请把下面这些交给谢锦清，用于三部分集成（替换演示替身、接正式数据库、跑全量测试）。
+
+### 汪文浩（第一部分）
+
+1. **可用的 `DecisionEngine` 实例怎么创建**：`bootstrap/PolicyDecisionModule` 的构造参数、提供哪些依赖（策略仓储、配置、时钟、告警接口等），以及一段 5–10 行的装配示例代码，供 `TourContainer` 和 `SessionContextModule` 集成时照抄。
+2. **`Decision` 返回值的实际口径确认**：命中的 `policyId` 与 `ttlMs` 是否填、缺省值；`DEGRADE` 的 `effectivePrecision` 给 `coarse`；`DENY` 使用哪 7 个原因码之一；`sessionAgeMs`、`options.precision` 的消费方式（衰减 1800 s → coarse、3600 s → `SESSION_EXPIRED` 由谁判定）。
+3. **`DbGateway` / `SchemaV1` 的初始化入口**：如何拿到 `jq.db` 的 `RdbStore`（如 `DbGateway.open(context)`），建表是否幂等、WAL 是否开启；确认 `permission_session`、`context_snapshot` 列与 `RepositoryImplTest.ets` 的 `SESSION_DDL` / `SNAPSHOT_DDL` 完全一致；把 `access_audit_log`、`alert_record`、`audit_chain_head` 最终列名同步给郑济东。
+4. **`IConfigProvider` 和 `IClock` 的实现对象**（`ConfigProvider`、`SystemClock`）。
+5. **演示策略数据**：校园导览策略（和一条对照策略）由谁装入、`policy_id` 用哪个、默认种子数据从哪来。
+6. **契约变更通知**：若改动或新增 `core/src/main/ets/api/` 下文件，说明改了什么；`core/Index.ets` 与 `List.test.ets` 只追加；回传 `part1-build-and-test.md` 与 core 测试通过记录（条数、提交 hash）。
+
+### 郑济东（第三部分）
+
+1. **`AuditService` 实现 `IAuditService`**，并确认两点：
+   - `append(entry)` **不能向外抛异常**（内部异步队列 + 补写队列）；第二部分在会话迁移和代理拒绝路径上直接 `await append`，抛错会连带使迁移/裁决失败。如确实会失败，请说明失败语义。
+   - `AuditEntry.decision` 是字符串（写库映射 INTEGER）、`triggerType` 整数枚举、`sessionId` 可为 `null`、`snapshotDigest`/`callEntry` 可缺省——是否保持。
+2. **`AlertService` 实现 `IAlertService.raise(AlertNotice)`**，以及 `source` / `code` 的约定值（例如策略完整性失败时 `code` 用什么）。
+3. **`AuditAlertModule` 的装配方式**：构造参数、需要哪些外部对象（`RdbStore`、`IClock`、`IConfigProvider` 等）。
+4. **控制台对第二部分的依赖确认**：控制台使用 `SessionRepositoryImpl` / `SessionManager` / `EventBus.subscribeSessionChanged` 时若需要新增或调整第二部分的接口，提前告知。
+5. **`entry` 的包名（bundleName）和测试模块名**（避免与 `com.nuaa.jiequan`、`demo_tour_test` 冲突）及联调运行方式。
+6. **文档与记录**：`docs/interfaces/part3-audit-alert-console-api.md`、`docs/guides/part3-build-and-test.md`、`docs/records/part3-*` 与测试通过记录（条数、提交 hash）。
+
+### 双方共同
+
+- 对 `core/src/main/ets/api/` 草案契约的任何修改意见：**先告诉谢锦清改，由谢锦清统一更新接口文档并重跑第二部分测试**，不要直接改第二部分已提交文件。
+- 各自部分测试全过的实际执行结果（条数、提交 hash）。
+
+### 第二部分收到后会做的收尾
+
+`SessionContextModule` / `TourContainer` 接正式 `RdbStore` 与 `AuditService` / `AlertService`；把 `TourDemoDecisionEngine` 换成正式 `DecisionEngine`；跑全量测试套件；12-26 起做集成联调。
+
+---
+
+## 八、共同的时间与验收提醒
 
 - 课程设计排期：核心引擎 11-28～12-11 → 接入与上下文 12-12～12-18 → 控制台与审计 12-19～12-25 → **集成测试 12-26～01-01** → 报告答辩 01-02～01-08 → 缓冲 01-09～01-12。
 - 各部分的**测试、记录（test-record / defect-record / test-environment）和接口说明文档**和代码一样是必交物，缺一不可。
