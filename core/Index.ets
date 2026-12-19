@@ -23,3 +23,6 @@ export * from './src/main/ets/context/providers/SimulatedGeofenceProvider';
 export * from './src/main/ets/context/providers/SimulatedNetworkProvider';
 export * from './src/main/ets/context/providers/SimulatedScreenLockProvider';
 export * from './src/main/ets/context/providers/SimulatedBiometricProvider';
+export * from './src/main/ets/bootstrap/SessionContextModule';
+export * from './src/main/ets/demo/DemoScenarioData';
+export * from './src/main/ets/demo/DemoCoreContainer';

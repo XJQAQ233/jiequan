@@ -8,6 +8,7 @@ import eventBusTest from './event/EventBusTest';
 import contextNormalizerTest from './context/ContextNormalizerTest';
 import snapshotCacheTest from './context/SnapshotCacheTest';
 import contextServiceTest from './context/ContextServiceTest';
+import demoCoreContainerTest from './demo/DemoCoreContainerTest';
 
 export default function testsuite() {
   sessionStateMachineTest();
@@ -20,4 +21,5 @@ export default function testsuite() {
   contextNormalizerTest();
   snapshotCacheTest();
   contextServiceTest();
+  demoCoreContainerTest();
 }
