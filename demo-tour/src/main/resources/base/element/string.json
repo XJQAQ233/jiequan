@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "界权校园导览演示应用"
+    },
+    {
+      "name": "TourAbility_desc",
+      "value": "校园导览演示"
+    },
+    {
+      "name": "TourAbility_label",
+      "value": "校园导览"
+    }
+  ]
+}

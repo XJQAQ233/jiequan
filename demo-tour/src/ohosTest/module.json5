@@ -1,0 +1,11 @@
+{
+  "module": {
+    "name": "demo_tour_test",
+    "type": "feature",
+    "deviceTypes": [
+      "phone"
+    ],
+    "deliveryWithInstall": true,
+    "installationFree": false
+  }
+}

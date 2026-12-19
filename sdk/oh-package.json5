@@ -1,0 +1,11 @@
+{
+  "name": "@jiequan/sdk",
+  "version": "1.0.0",
+  "description": "界权代理 SDK：requestPermission / execute / getSession",
+  "main": "Index.ets",
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@jiequan/core": "file:../core"
+  }
+}

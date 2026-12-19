@@ -1,0 +1,36 @@
+{
+  "module": {
+    "name": "demo_tour",
+    "type": "entry",
+    "description": "$string:module_desc",
+    "mainElement": "TourAbility",
+    "deviceTypes": [
+      "phone"
+    ],
+    "deliveryWithInstall": true,
+    "installationFree": false,
+    "pages": "$profile:main_pages",
+    "abilities": [
+      {
+        "name": "TourAbility",
+        "srcEntry": "./ets/entryability/TourAbility.ets",
+        "description": "$string:TourAbility_desc",
+        "icon": "$media:layered_image",
+        "label": "$string:TourAbility_label",
+        "startWindowIcon": "$media:startIcon",
+        "startWindowBackground": "$color:start_window_background",
+        "exported": true,
+        "skills": [
+          {
+            "entities": [
+              "entity.system.home"
+            ],
+            "actions": [
+              "ohos.want.action.home"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

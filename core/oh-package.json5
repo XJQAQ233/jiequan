@@ -1,0 +1,9 @@
+{
+  "name": "@jiequan/core",
+  "version": "1.0.0",
+  "description": "界权核心：策略裁决、上下文、事件与会话状态机",
+  "main": "Index.ets",
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {}
+}

@@ -1,0 +1,12 @@
+{
+  "name": "demo-tour",
+  "version": "1.0.0",
+  "description": "界权校园导览演示应用",
+  "main": "",
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@jiequan/core": "file:../core",
+    "@jiequan/sdk": "file:../sdk"
+  }
+}
