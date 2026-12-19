@@ -1,12 +1,14 @@
 import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
+import { getSharedTourContainer } from '../assembly/TourContainer';
 
 const DOMAIN = 0x0000;
 const TAG = 'TourAbility';
 
 export default class TourAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
+    getSharedTourContainer();
     hilog.info(DOMAIN, TAG, '%{public}s', 'onCreate');
   }
 

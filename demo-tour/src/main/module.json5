@@ -31,6 +31,28 @@
           }
         ]
       }
+    ],
+    "requestPermissions": [
+      {
+        "name": "ohos.permission.APPROXIMATELY_LOCATION",
+        "reason": "$string:approx_location_reason",
+        "usedScene": {
+          "abilities": [
+            "TourAbility"
+          ],
+          "when": "inuse"
+        }
+      },
+      {
+        "name": "ohos.permission.LOCATION",
+        "reason": "$string:location_reason",
+        "usedScene": {
+          "abilities": [
+            "TourAbility"
+          ],
+          "when": "inuse"
+        }
+      }
     ]
   }
 }

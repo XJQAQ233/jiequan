@@ -143,6 +143,7 @@ export class DemoCoreContainer {
   readonly module: SessionContextModule;
   readonly sessionRepository: DemoSessionRepository;
   readonly snapshotRepository: DemoSnapshotRepository;
+  readonly audit: IAuditService;
 
   private readonly auditRecorder: DemoAuditRecorder;
   private readonly foregroundProvider: SimulatedForegroundProvider;
@@ -158,7 +159,7 @@ export class DemoCoreContainer {
     this.clock = new DemoClock(DEMO_START_TIME);
     this.config = new DemoConfig();
     this.auditRecorder = new DemoAuditRecorder();
-    const audit: IAuditService = options !== undefined && options.audit !== undefined ?
+    this.audit = options !== undefined && options.audit !== undefined ?
       options.audit : this.auditRecorder;
     this.foregroundProvider = new SimulatedForegroundProvider(this.scenario.foreground, this.scenario.page);
     this.locationProvider = new SimulatedLocationProvider(this.scenario.latitude, this.scenario.longitude,
@@ -182,7 +183,7 @@ export class DemoCoreContainer {
     this.module = new SessionContextModule({
       clock: this.clock,
       config: this.config,
-      audit: audit,
+      audit: this.audit,
       sessionRepository: this.sessionRepository,
       snapshotRepository: this.snapshotRepository,
       providers: providers

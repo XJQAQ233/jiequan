@@ -11,6 +11,14 @@
     {
       "name": "TourAbility_label",
       "value": "校园导览"
+    },
+    {
+      "name": "approx_location_reason",
+      "value": "用于演示校园导览的粗略定位请求（坐标为模拟数据）"
+    },
+    {
+      "name": "location_reason",
+      "value": "用于演示校园导览的精确定位请求（坐标为模拟数据）"
     }
   ]
 }
