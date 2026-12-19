@@ -42,6 +42,28 @@ export interface IAuditService {
   append(entry: AuditEntry): Promise<void>;
 }
 
+// 告警级别，取值与表 3-11 Severity 一致
+export enum AlertSeverity {
+  LOW = 0,
+  MEDIUM = 1,
+  HIGH = 2
+}
+
+// 告警通知（草案）：跨部分告警端口契约，待第三部分 AlertService 确认
+export interface AlertNotice {
+  source: string;
+  code: string;
+  severity: AlertSeverity;
+  message: string;
+  sessionId?: string | null;
+  policyId?: string | null;
+  createdAt: number;
+}
+
+export interface IAlertService {
+  raise(notice: AlertNotice): Promise<void>;
+}
+
 export interface IConfigProvider {
   backgroundGraceMs(): number;
   pauseLimitMs(): number;

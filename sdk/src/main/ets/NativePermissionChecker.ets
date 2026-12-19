@@ -1,8 +1,7 @@
 import { abilityAccessCtrl, Permissions } from '@kit.AbilityKit';
+import { NativePermissionChecker } from '@jiequan/core';
 
-export interface NativePermissionChecker {
-  isGranted(permission: string): Promise<boolean>;
-}
+export { NativePermissionChecker };
 
 // 系统原生授权检查：只读取当前授权状态，不修改权限数据库，也不提供绕过入口
 export class SystemNativePermissionChecker implements NativePermissionChecker {

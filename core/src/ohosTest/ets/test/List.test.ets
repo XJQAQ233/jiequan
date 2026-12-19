@@ -10,6 +10,7 @@ import contextNormalizerTest from './context/ContextNormalizerTest';
 import snapshotCacheTest from './context/SnapshotCacheTest';
 import contextServiceTest from './context/ContextServiceTest';
 import demoCoreContainerTest from './demo/DemoCoreContainerTest';
+import fakeServicesTest from './fixtures/FakeServicesTest';
 
 export default function testsuite() {
   sessionStateMachineTest();
@@ -24,4 +25,5 @@ export default function testsuite() {
   snapshotCacheTest();
   contextServiceTest();
   demoCoreContainerTest();
+  fakeServicesTest();
 }

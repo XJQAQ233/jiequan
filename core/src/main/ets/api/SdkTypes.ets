@@ -42,6 +42,11 @@ export interface IDecisionEngine {
   decide(request: DecisionRequest): Promise<Decision>;
 }
 
+// 原生授权检查端口：只做只读查询，由系统实现或测试替身实现
+export interface NativePermissionChecker {
+  isGranted(permission: string): Promise<boolean>;
+}
+
 export interface IProxyClient {
   requestPermission(req: PermissionRequest): Promise<Decision>;
   execute<T>(permission: string, action: () => Promise<T>): Promise<T>;
