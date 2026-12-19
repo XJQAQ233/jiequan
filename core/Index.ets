@@ -8,3 +8,7 @@ export * from './src/main/ets/session/Session';
 export * from './src/main/ets/session/SessionIdGenerator';
 export * from './src/main/ets/session/SessionQueue';
 export * from './src/main/ets/session/SessionManager';
+export * from './src/main/ets/event/EventQueue';
+export * from './src/main/ets/event/EventDeduplicator';
+export * from './src/main/ets/event/EventRules';
+export * from './src/main/ets/event/EventBus';
