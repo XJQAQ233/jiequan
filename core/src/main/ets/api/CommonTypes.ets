@@ -18,6 +18,30 @@ export interface IClock {
   now(): number;
 }
 
+// 审计触发源，取值与表 3-11 TriggerType 一致
+export enum TriggerType {
+  APP_CALL = 0,
+  CONTEXT_EVENT = 1,
+  USER_ACTION = 2,
+  SYSTEM = 3
+}
+
+// 审计端口契约（草案）：由第三部分 AuditService 实现或适配
+export interface AuditEntry {
+  sessionId: string | null;
+  permission: string;
+  decision: DecisionResult;
+  triggerType: TriggerType;
+  reasonCode?: ReasonCode | null;
+  snapshotDigest?: string;
+  callEntry?: string;
+  createdAt: number;
+}
+
+export interface IAuditService {
+  append(entry: AuditEntry): Promise<void>;
+}
+
 export interface IConfigProvider {
   backgroundGraceMs(): number;
   pauseLimitMs(): number;

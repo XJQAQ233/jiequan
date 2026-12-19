@@ -6,3 +6,5 @@ export * from './src/main/ets/api/SdkTypes';
 export * from './src/main/ets/session/SessionStateMachine';
 export * from './src/main/ets/session/Session';
 export * from './src/main/ets/session/SessionIdGenerator';
+export * from './src/main/ets/session/SessionQueue';
+export * from './src/main/ets/session/SessionManager';

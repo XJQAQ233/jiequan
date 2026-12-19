@@ -1,6 +1,12 @@
 import { ReasonCode } from '../api/CommonTypes';
-import { SessionEvent, SessionState } from '../api/SessionTypes';
+import { SessionEvent, SessionRecord, SessionState, SessionView } from '../api/SessionTypes';
 import { SessionStateMachine } from './SessionStateMachine';
+
+// 暂停元数据：仓储表没有对应列，由会话管理器在进程内保存
+export interface SessionSuspension {
+  suspendedAt: number;
+  frozenRemainingMs: number;
+}
 
 export class Session {
   private sessionId: string;
@@ -113,5 +119,67 @@ export class Session {
       return this.frozenRemainingMs;
     }
     return Math.max(0, this.expireAt - now);
+  }
+
+  static restore(record: SessionRecord, suspension?: SessionSuspension): Session {
+    const session = new Session(record.sessionId, record.policyId, record.appId, record.permission,
+      record.createdAt, record.expireAt);
+    session.state = record.state;
+    session.revokeReason = record.revokeReason;
+    session.stateVersion = record.stateVersion;
+    if (record.state === SessionState.SUSPENDED && suspension !== undefined) {
+      session.suspendedAt = suspension.suspendedAt;
+      session.frozenRemainingMs = suspension.frozenRemainingMs;
+    }
+    return session;
+  }
+
+  toRecord(): SessionRecord {
+    const record: SessionRecord = {
+      sessionId: this.sessionId,
+      policyId: this.policyId,
+      appId: this.appId,
+      permission: this.permission,
+      state: this.state,
+      createdAt: this.createdAt,
+      expireAt: this.expireAt,
+      revokeReason: this.revokeReason,
+      stateVersion: this.stateVersion
+    };
+    return record;
+  }
+
+  toView(now: number): SessionView {
+    const view: SessionView = {
+      sessionId: this.sessionId,
+      policyId: this.policyId,
+      appId: this.appId,
+      permission: this.permission,
+      state: this.state,
+      createdAt: this.createdAt,
+      expireAt: this.expireAt,
+      revokeReason: this.revokeReason,
+      stateVersion: this.stateVersion,
+      ttlLeftMs: this.ttlLeft(now)
+    };
+    return view;
+  }
+
+  // 续约只延长不缩短；有效期变化时版本号加一
+  renewExpiry(until: number): boolean {
+    if (until > this.expireAt) {
+      this.expireAt = until;
+      this.stateVersion += 1;
+      return true;
+    }
+    return false;
+  }
+
+  getFrozenRemainingMs(): number {
+    return this.frozenRemainingMs;
+  }
+
+  getSuspendedAt(): number {
+    return this.suspendedAt;
   }
 }
