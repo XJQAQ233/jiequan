@@ -5,6 +5,9 @@ import eventDeduplicatorTest from './event/EventDeduplicatorTest';
 import eventQueueTest from './event/EventQueueTest';
 import eventRulesTest from './event/EventRulesTest';
 import eventBusTest from './event/EventBusTest';
+import contextNormalizerTest from './context/ContextNormalizerTest';
+import snapshotCacheTest from './context/SnapshotCacheTest';
+import contextServiceTest from './context/ContextServiceTest';
 
 export default function testsuite() {
   sessionStateMachineTest();
@@ -14,4 +17,7 @@ export default function testsuite() {
   eventQueueTest();
   eventRulesTest();
   eventBusTest();
+  contextNormalizerTest();
+  snapshotCacheTest();
+  contextServiceTest();
 }
